@@ -1,10 +1,25 @@
-# QLScanner
+<h1 align="center">QLScanner</h1>
+<h3 align="center">Run CodeQL security scans from a command line or an HTTP API</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/CodeQL-181717?style=for-the-badge&logo=github&logoColor=white" alt="CodeQL" />
+</p>
 
 A hybrid Node.js package that bundles and manages CodeQL for local CLI use and HTTP API integration.
 
 ## Overview
 
 QLScanner is a zero-setup security scanning tool that integrates CodeQL analysis into your JavaScript/TypeScript, Python, Java, C#, and Go development workflow. It automatically manages CodeQL installation, query packages, and provides clear, actionable security reports through both a local CLI and a versioned HTTP API.
+
+![A scan started from the CLI or HTTP API runs CodeQL and writes a Markdown report](.github/assets/scan-flow.svg)
+
+## Known limitations
+
+- Custom queries (`--queries`, `customQueries`) are accepted and validated by the CLI and API, but the scan does not run them yet: only the default suite runs.
+- The thread count is fixed at 2.
+- The pre-commit hook covers JavaScript/TypeScript, Python and C#.
+- There are no automated tests.
 
 ## Features
 
@@ -52,6 +67,8 @@ The tool will:
 4. Generate a detailed security report in your project root
 
 ### HTTP API
+
+> **Warning:** the API has no authentication and scans whatever `repositoryRoot` the request names. Keep it bound to `127.0.0.1`.
 
 Start the versioned HTTP API server for external integrations:
 
